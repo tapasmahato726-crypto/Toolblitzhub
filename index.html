@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Toolblitzhub - Multi Tool Hub</title>
+  <style>
+    /* Global Styles */
+    :root {
+      --bg-color: #041BFF;
+      --text-color: #FFFFFB;
+      --header-bg: #2B2D42;
+      --accent-gold: #FFD700;
+      --accent-gold-hover: #E6C200;
+      --card-bg: #3A3D5B;
+      --card-hover-bg: #FFD700;
+      --card-hover-text: #1E1E2F;
+      --shadow-gold: rgba(255, 215, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--header-bg);
+      padding: 2rem 1rem;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    header p {
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      color: #ccc;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    /* Tool Card */
+    .tool-card {
+      background-color: var(--card-bg);
+      border-radius: 14px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-8px);
+      background-color: var(--card-hover-bg);
+      box-shadow: 0 12px 30px var(--shadow-gold);
+    }
+
+    .tool-card:hover h2,
+    .tool-card:hover p,
+    .tool-card:hover .tool-btn {
+      color: var(--card-hover-text) !important;
+    }
+
+    .tool-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+      color: var(--accent-gold);
+      transition: color 0.3s ease;
+    }
+
+    .tool-card p {
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      color: #ddd;
+      transition: color 0.3s ease;
+    }
+
+    /* Button */
+    .tool-btn {
+      background-color: var(--accent-gold);
+      color: #1a1a2e;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      max-width: 200px;
+      margin: 0 auto;
+      display: block;
+    }
+
+    .tool-btn:hover {
+      background-color: var(--accent-gold-hover);
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(230, 194, 0, 0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      .tool-card {
+        padding: 1.5rem;
+      }
+
+      .tool-card h2 {
+        font-size: 1.3rem;
+      }
+
+      .tool-card p {
+        font-size: 0.9rem;
+      }
+
+      .tool-btn {
+        padding: 0.7rem 1.2rem;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+
+      header {
+        padding: 1.5rem 1rem;
+      }
+
+      header h1 {
+        font-size: 1.9rem;
+      }
+
+      .tool-card {
+        padding: 1.3rem;
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--accent-gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Toolblitzhub</h1>
+    <p>Your All-in-One Multi-Tool Hub for Everyday Tasks</p>
+  </header>
+
+  <div class="container">
+    <div class="tools-grid">
+
+      <!-- Tool 1 -->
+      <div class="tool-card">
+        <h2>Text to PDF</h2>
+        <p>Convert any text into a professional PDF document instantly.</p>
+        <button class="tool-btn" onclick="redirectTo('Text to PDF')">Use Tool</button>
+      </div>
+
+      <!-- Tool 2 -->
+      <div class="tool-card">
+        <h2>Video to MP3</h2>
+        <p>Extract high-quality audio from any video file in seconds.</p>
+        <button class="tool-btn" onclick="redirectTo('Video to MP3 converter')">Use Tool</button>
+      </div>
+
+      <!-- Tool 3 -->
+      <div class="tool-card">
+        <h2>Video Compressor</h2>
+        <p>Reduce video file size without losing quality.</p>
+        <button class="tool-btn" onclick="redirectTo('Video compressor')">Use Tool</button>
+      </div>
+
+      <!-- Tool 4 -->
+      <div class="tool-card">
+        <h2>Image Enhancer</h2>
+        <p>Improve clarity, sharpness, and colors of your images.</p>
+        <button class="tool-btn" onclick="redirectTo('Image enhancing')">Use Tool</button>
+      </div>
+
+      <!-- Tool 5 -->
+      <div class="tool-card">
+        <h2>Background Removal</h2>
+        <p>Remove backgrounds from images with AI precision.</p>
+        <button class="tool-btn" onclick="redirectTo('Bg removal')">Use Tool</button>
+      </div>
+
+      <!-- Tool 6 -->
+      <div class="tool-card">
+        <h2>Image Resizing</h2>
+        <p>Resize images to any dimension while preserving quality.</p>
+        <button class="tool-btn" onclick="redirectTo('Image resizing')">Use Tool</button>
+      </div>
+
+      <!-- Tool 7 -->
+      <div class="tool-card">
+        <h2>Audio to PDF</h2>
+        <p>Transcribe and convert audio files into readable PDFs.</p>
+        <button class="tool-btn" onclick="redirectTo('Audio to PDF')">Use Tool</button>
+      </div>
+
+      <!-- Tool 8 -->
+      <div class="tool-card">
+        <h2>Merge PDF</h2>
+        <p>Combine multiple PDF files into a single document.</p>
+        <button class="tool-btn" onclick="redirectTo('Merge PDF')">Use Tool</button>
+      </div>
+
+      <!-- Tool 9 -->
+      <div class="tool-card">
+        <h2>PDF Editor</h2>
+        <p>Edit text, images, and pages directly in your PDF.</p>
+        <button class="tool-btn" onclick="redirectTo('Pdf edit')">Use Tool</button>
+      </div>
+
+      <!-- Tool 10 -->
+      <div class="tool-card">
+        <h2>PDF to JPEG</h2>
+        <p>Convert PDF pages to high-quality JPEG images.</p>
+        <button class="tool-btn" onclick="redirectTo('Pdf to JPEG')">Use Tool</button>
+      </div>
+
+      <!-- Tool 11 -->
+      <div class="tool-card">
+        <h2>PDF to Word</h2>
+        <p>Convert PDFs to editable Word documents easily.</p>
+        <button class="tool-btn" onclick="redirectTo('Pdf to word')">Use Tool</button>
+      </div>
+
+      <!-- Tool 12 -->
+      <div class="tool-card">
+        <h2>PDF to Excel</h2>
+        <p>Extract tables and data from PDF to Excel format.</p>
+        <button class="tool-btn" onclick="redirectTo('Pdf to excel')">Use Tool</button>
+      </div>
+
+      <!-- Tool 13 -->
+      <div class="tool-card">
+        <h2>PDF to PowerPoint</h2>
+        <p>Transform PDF content into editable PPT slides.</p>
+        <button class="tool-btn" onclick="redirectTo('Pdf to PowerPoint')">Use Tool</button>
+      </div>
+
+      <!-- Tool 14 -->
+      <div class="tool-card">
+        <h2>Sign PDF</h2>
+        <p>Add digital signatures to your PDF documents securely.</p>
+        <button class="tool-btn" onclick="redirectTo('Sign pdf')">Use Tool</button>
+      </div>
+
+      <!-- Tool 15 -->
+      <div class="tool-card">
+        <h2>JPEG to PDF</h2>
+        <p>Convert images to professional PDF files in one click.</p>
+        <button class="tool-btn" onclick="redirectTo('Jpeg to PDF')">Use Tool</button>
+      </div>
+
+      <!-- Tool 16 -->
+      <div class="tool-card">
+        <h2>Compress PDF</h2>
+        <p>Reduce PDF file size while maintaining readability.</p>
+        <button class="tool-btn" onclick="redirectTo('Compress pdf')">Use Tool</button>
+      </div>
+
+      <!-- Tool 17 -->
+      <div class="tool-card">
+        <h2>Word to PDF</h2>
+        <p>Convert Word documents to PDF with perfect formatting.</p>
+        <button class="tool-btn" onclick="redirectTo('Word to pdf')">Use Tool</button>
+      </div>
+
+      <!-- Tool 18 -->
+      <div class="tool-card">
+        <h2>QR Code Generator</h2>
+        <p>Create custom QR codes for links, text, and more.</p>
+        <button class="tool-btn" onclick="redirectTo('Qr code generator')">Use Tool</button>
+      </div>
+
+      <!-- Tool 19 -->
+      <div class="tool-card">
+        <h2>Loan EMI Calculator</h2>
+        <p>Calculate monthly installments for loans instantly.</p>
+        <button class="tool-btn" onclick="redirectTo('EMI Calculator')">Use Tool</button>
+      </div>
+
+      <!-- Tool 20 -->
+      <div class="tool-card">
+        <h2>Image Converter</h2>
+        <p>Convert images between PNG, JPG, WEBP, and more.</p>
+        <button class="tool-btn" onclick="redirectTo('Image Converter')">Use Tool</button>
+      </div>
+
+      <!-- Tool 21 -->
+      <div class="tool-card">
+        <h2>Image Compressor</h2>
+        <p>Reduce image size without compromising quality.</p>
+        <button class="tool-btn" onclick="redirectTo('Image Compressor')">Use Tool</button>
+      </div>
+
+      <!-- Tool 22 -->
+      <div class="tool-card">
+        <h2>Image Crop</h2>
+        <p>Crop and trim images to your desired dimensions.</p>
+        <button class="tool-btn" onclick="redirectTo('Image Crop')">Use Tool</button>
+      </div>
+
+      <!-- Tool 23 -->
+      <div class="tool-card">
+        <h2>Video Converter</h2>
+        <p>Convert videos to MP4, AVI, MOV, and other formats.</p>
+        <button class="tool-btn" onclick="redirectTo('Video Converter')">Use Tool</button>
+      </div>
+
+      <!-- Tool 24 -->
+      <div class="tool-card">
+        <h2>Age Calculator</h2>
+        <p>Calculate exact age in years, months, and days.</p>
+        <button class="tool-btn" onclick="redirectTo('Age Calculator')">Use Tool</button>
+      </div>
+
+      <!-- Tool 25 -->
+      <div class="tool-card">
+        <h2>SIP Calculator</h2>
+        <p>Plan your investments with SIP return projections.</p>
+        <button class="tool-btn" onclick="redirectTo('SIP Calculator')">Use Tool</button>
+      </div>
+
+      <!-- Tool 26 -->
+      <div class="tool-card">
+        <h2>Audio Trim</h2>
+        <p>Cut and trim audio files to keep only what you need.</p>
+        <button class="tool-btn" onclick="redirectTo('Audio Trim')">Use Tool</button>
+      </div>
+
+      <!-- Tool 27 -->
+      <div class="tool-card">
+        <h2>Tags Generator</h2>
+        <p>Generate SEO-friendly meta tags and keywords.</p>
+        <button class="tool-btn" onclick="redirectTo('Tags generator')">Use Tool</button>
+      </div>
+
+      <!-- Tool 28 (Extra to make even grid) -->
+      <div class="tool-card">
+        <h2>Loan Calculator</h2>
+        <p>Calculate total interest and repayment schedule.</p>
+        <button class="tool-btn" onclick="redirectTo('Loan Calculator')">Use Tool</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 <a href="#">Toolblitzhub</a>. All rights reserved. Crafted with precision.</p>
+  </footer>
+
+  <script>
+    function redirectTo(toolName) {
+      alert(`Redirecting to ${toolName}...`);
+      // In a real app, use: window.location.href = `/tools/${toolName.toLowerCase().replace(/\s+/g, '-')}`;
+    }
+
+    // Optional: Add smooth scroll behavior
+    document.documentElement.style.scrollBehavior = 'smooth';
+  </script>
+
+</body>
+</html>
